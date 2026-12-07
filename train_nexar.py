@@ -135,7 +135,7 @@ def test_model(epoch, model, test_dataloader):
 
     for batch_i, (
     X, edge_index, y_true, img_feat, video_adj_list, edge_embeddings, temporal_adj_list, obj_vis_feat, batch_vec,
-    toa, file_name) in enumerate(test_dataloader):
+    toa, file_name, tta, w_tta) in enumerate(test_dataloader):
         # print("file_name in order: ", file_name)
         # print(file_name[0])
         file_names_list.append(file_name[0])
@@ -298,7 +298,7 @@ def main():
 
         for batch_i, (
         X, edge_index, y_true, img_feat, video_adj_list, edge_embeddings, temporal_adj_list, obj_vis_feat, batch_vec,
-        toa, file_name) in enumerate(train_dataloader):
+        toa, file_name, tta, w_tta) in enumerate(train_dataloader):
 
             # Processing the inputs from the dataloader
             X = X.reshape(-1, X.shape[2])
